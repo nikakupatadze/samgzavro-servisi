@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0F62FE">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sd_theme")||"light"}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,16 +17,19 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--p:#0F62FE;--p2:#0284C7;--g:#10B981;--bg:#F8FAFC;--c:#fff;--t:#0F172A;--m:#64748B;--l:#E2E8F0;--y:#FACC15;--r:#EF4444}
+html[data-theme=dark]{--bg:#0B1220;--c:#131E33;--t:#E7EDF6;--m:#93A1B8;--l:#25324A;--soft:#18284A;--soft2:#1A2740;--softg:#0E3B31;--gt:#34D399;--glass:rgba(11,18,32,.8);color-scheme:dark}
+:root{--soft:var(--soft);--soft2:#F1F5F9;--softg:var(--softg);--gt:#047857;--glass:rgba(255,255,255,.8)}
+html[data-theme=dark]{--soft:#18284A;--soft2:#1A2740;--softg:#0E3B31;--gt:#34D399;--glass:rgba(11,18,32,.8)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-html,body{height:100%;background:#F8FAFC;overscroll-behavior:none;font-family:'Noto Sans Georgian',system-ui,-apple-system,sans-serif;color:var(--t);user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:var(--bg);overscroll-behavior:none;font-family:'Noto Sans Georgian',system-ui,-apple-system,sans-serif;color:var(--t);user-select:none;-webkit-user-select:none}
 input{user-select:text;-webkit-user-select:text;font-family:inherit}
 button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .app{position:fixed;inset:0;width:100%;min-height:100dvh;background:var(--bg);overflow:hidden}
-header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 12px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,.8)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 12px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--l)}
 .hrow{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
 .logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--p),var(--p2));display:grid;place-items:center;color:#fff}
-.ib{width:40px;height:40px;border-radius:14px;background:#EFF6FF;color:var(--p);display:grid;place-items:center;transition:.15s}
+.ib{width:40px;height:40px;border-radius:14px;background:var(--soft);color:var(--p);display:grid;place-items:center;transition:.15s}
 .ib:active,.chip:active,.card:active,.pm:active{transform:scale(.95)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .banner{display:none;margin-top:10px;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#059669,var(--g));color:#fff;align-items:center;justify-content:space-between;animation:pop .35s}
@@ -38,21 +42,21 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 82px) max(16px,calc((100% - 720px)/2)) calc(env(safe-area-inset-bottom,0px) + 100px);opacity:0;pointer-events:none;transform:translateX(18px);transition:.3s cubic-bezier(.4,0,.2,1)}
 .view.on{opacity:1;pointer-events:auto;transform:none}
 body.pass .view{padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
-nav{position:fixed;bottom:0;left:0;width:100%;z-index:20;display:flex;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,255,255,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 -6px 24px rgba(15,23,42,.08);border-top:1px solid var(--l)}
+nav{position:fixed;bottom:0;left:0;width:100%;z-index:20;display:flex;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 -6px 24px rgba(15,23,42,.08);border-top:1px solid var(--l)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:20px;color:var(--m);font-size:11px;font-weight:600;transition:.25s}
-nav button.on{color:var(--p);background:#EFF6FF}
+nav button.on{color:var(--p);background:var(--soft)}
 .search{display:flex;align-items:center;gap:10px;background:var(--c);border-radius:18px;padding:0 14px;height:50px;box-shadow:0 2px 10px rgba(15,23,42,.05);color:var(--m)}
 .search input{flex:1;border:0;outline:0;font-size:15px;background:none;color:var(--t)}
-.pills{display:flex;gap:8px;margin:12px 0}
-.pill{padding:9px 16px;border-radius:14px;background:var(--c);font-size:13px;font-weight:600;color:var(--m);box-shadow:0 1px 6px rgba(15,23,42,.05);transition:.2s}
+.pills{display:flex;gap:8px;margin:12px 0;overflow-x:auto;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{flex-shrink:0;white-space:nowrap;padding:9px 16px;border-radius:14px;background:var(--c);font-size:13px;font-weight:600;color:var(--m);box-shadow:0 1px 6px rgba(15,23,42,.05);transition:.2s}
 .pill.on{background:var(--p);color:#fff}
 .card{display:flex;align-items:center;gap:12px;background:var(--c);padding:13px;border-radius:20px;margin-bottom:10px;box-shadow:0 3px 14px rgba(15,23,42,.05);transition:.15s;width:100%;text-align:left}
 .badge{min-width:62px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--p),#0EA5A4)}
-.badge.m{background:linear-gradient(135deg,var(--p),var(--y));color:#0F172A;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.badge.i{background:linear-gradient(135deg,#059669,#10B981);font-size:12px;padding:0 4px;text-align:center}.badge.m{background:linear-gradient(135deg,var(--p),var(--y));color:#0F172A;text-shadow:0 1px 0 rgba(255,255,255,.4)}
 .ci{flex:1;min-width:0}.ci b{display:block;font-size:14px}.ci span{font-size:12.5px;color:var(--m)}
 .tp{font-size:11px;font-weight:600;color:var(--p2)}
-.fare{font-weight:700;font-size:13px;padding:6px 10px;border-radius:10px;background:#EFF6FF;color:var(--p)}
-.fare.free{background:#D1FAE5;color:#047857}
+.fare{font-weight:700;font-size:13px;padding:6px 10px;border-radius:10px;background:var(--soft);color:var(--p)}
+.fare.free{background:var(--softg);color:var(--gt)}
 .empty{text-align:center;color:var(--m);padding:40px 0;font-size:14px}
 .ccard{border-radius:26px;padding:22px;color:#fff;background:linear-gradient(135deg,#0F62FE 0%,#0284C7 55%,#10B981 130%);box-shadow:0 16px 36px rgba(15,98,254,.32);position:relative;overflow:hidden}
 .ccard:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -64,13 +68,13 @@ h3{font-size:15px;margin:22px 4px 10px}
 .chip{flex:1;min-width:60px;padding:12px 0;border-radius:14px;background:var(--c);font-weight:700;color:var(--p);box-shadow:0 2px 8px rgba(15,23,42,.05);transition:.15s}
 .chip.on{background:var(--p);color:#fff}
 .row{display:flex;gap:8px;margin-top:10px}
-.inp{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--l);padding:0 14px;font-size:15px;background:var(--c);outline:0}
+.inp{color:var(--t);flex:1;height:48px;border-radius:14px;border:1.5px solid var(--l);padding:0 14px;font-size:15px;background:var(--c);outline:0}
 .inp:focus{border-color:var(--p)}
 .btn{height:48px;padding:0 20px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-weight:700;font-size:15px;transition:.15s;box-shadow:0 6px 16px rgba(15,98,254,.28)}
-.btn:active{transform:scale(.97)}.btn.g{background:linear-gradient(135deg,#059669,var(--g));box-shadow:0 6px 16px rgba(16,185,129,.3)}.btn.o{background:#fff;color:var(--t);box-shadow:none;border:1.5px solid var(--l)}.btn.w{width:100%;height:54px;font-size:16px}
+.btn:active{transform:scale(.97)}.btn.g{background:linear-gradient(135deg,#059669,var(--g));box-shadow:0 6px 16px rgba(16,185,129,.3)}.btn.o{background:var(--c);color:var(--t);box-shadow:none;border:1.5px solid var(--l)}.btn.w{width:100%;height:54px;font-size:16px}
 .trip{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--l)}
 .trip:last-child{border:0}
-.tb{font-size:11px;font-weight:700;padding:4px 9px;border-radius:9px;background:#EFF6FF;color:var(--p)}.tb.f{background:#D1FAE5;color:#047857}
+.tb{font-size:11px;font-weight:700;padding:4px 9px;border-radius:9px;background:var(--soft);color:var(--p)}.tb.f{background:var(--softg);color:var(--gt)}
 .pbox{background:var(--c);border-radius:22px;padding:16px;box-shadow:0 3px 14px rgba(15,23,42,.05)}
 .av{width:84px;height:84px;border-radius:50%;margin:0 auto;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;background-size:cover;background-position:center;position:relative;box-shadow:0 8px 20px rgba(15,98,254,.3)}
 .av em{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--p);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -85,10 +89,10 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 .tg{width:48px;height:28px;border-radius:20px;background:#CBD5E1;position:relative;transition:.25s}.tg:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tg.on{background:var(--g)}.tg.on:after{left:23px}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:.25s}
 .ov.on{opacity:1;pointer-events:auto}.ov.mid{align-items:center;justify-content:center;padding:24px}
-.sheet{width:100%;max-width:560px;margin:0 auto;background:#fff;border-radius:30px 30px 0 0;padding:12px 22px calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateY(100%);transition:.35s cubic-bezier(.2,.9,.3,1)}
+.sheet{width:100%;max-width:560px;margin:0 auto;background:var(--c);border-radius:30px 30px 0 0;padding:12px 22px calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateY(100%);transition:.35s cubic-bezier(.2,.9,.3,1)}
 .ov.on .sheet{transform:none}
 .grab{width:42px;height:5px;border-radius:5px;background:var(--l);margin:0 auto 18px}
-.mod{width:100%;max-width:400px;background:#fff;border-radius:28px;padding:24px;text-align:center;transform:scale(.9);transition:.25s}.ov.on .mod{transform:none}
+.mod{width:100%;max-width:400px;background:var(--c);border-radius:28px;padding:24px;text-align:center;transform:scale(.9);transition:.25s}.ov.on .mod{transform:none}
 .big{font-size:30px;font-weight:800;margin:6px 0 4px}
 .succ{z-index:60;background:linear-gradient(160deg,#059669,#10B981 60%,#0284C7);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;backdrop-filter:none}
 .succ svg.ck{width:110px;height:110px;stroke-width:2.4}
@@ -97,6 +101,53 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 @keyframes dr{to{stroke-dashoffset:0}}
 .cf{position:absolute;top:-10px;width:9px;height:14px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(900px) rotate(720deg);opacity:.2}}
+.badge.t{background:linear-gradient(135deg,#0F62FE,#6366F1);font-size:12px;padding:0 4px;text-align:center}
+.trn{background:var(--c);border-radius:24px;padding:20px;box-shadow:0 3px 14px rgba(15,23,42,.06)}
+.tin{display:flex;gap:14px;align-items:flex-start}.tin>i{flex-shrink:0;width:48px;height:48px;border-radius:15px;background:var(--soft);color:var(--p);display:grid;place-items:center}
+.tin b{display:block;font-size:16px;margin-bottom:4px}.tin span{font-size:13px;color:var(--m);line-height:1.55}
+.bigb{width:100%;height:68px;margin-top:20px;border-radius:20px;background:linear-gradient(135deg,var(--p),var(--p2) 60%,var(--g));color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:12px;animation:pl 2s infinite;transition:transform .15s}
+.bigb:active{transform:scale(.97)}.bigb svg{width:26px;height:26px}
+@keyframes pl{0%{box-shadow:0 12px 28px rgba(15,98,254,.35),0 0 0 0 rgba(15,98,254,.45)}100%{box-shadow:0 12px 28px rgba(15,98,254,.35),0 0 0 18px rgba(15,98,254,0)}}
+.tn{text-align:center;font-size:12.5px;font-weight:600;color:var(--m);margin-top:12px}.tn.g{color:var(--gt)}
+.cam{z-index:65;background:#000;align-items:center;justify-content:center;backdrop-filter:none;-webkit-backdrop-filter:none}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0F172A}
+.ctop{position:absolute;top:0;left:0;right:0;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 24px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:700;background:linear-gradient(rgba(0,0,0,.65),transparent)}
+.ctop .ib{background:rgba(255,255,255,.2);color:#fff}
+.frame{position:relative;z-index:1;width:min(68vw,300px);aspect-ratio:1;border-radius:26px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55);transition:transform .35s}
+.frame:before{content:"";position:absolute;inset:0;border-radius:24px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px);animation:gp 1.2s ease-in-out infinite alternate}
+@keyframes gp{from{opacity:.25}to{opacity:1}}
+.frame i{position:absolute;width:40px;height:40px;border:4px solid #fff;transition:border-color .3s}
+.frame i:nth-child(1){top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:24px 0 0 0}
+.frame i:nth-child(2){top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 24px 0 0}
+.frame i:nth-child(3){bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 24px}
+.frame i:nth-child(4){bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 24px 0}
+.laser{position:absolute;left:6%;right:6%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#34D399,transparent);box-shadow:0 0 18px 4px rgba(16,185,129,.8);animation:lz 1.4s ease-in-out infinite alternate}
+@keyframes lz{from{top:6%}to{top:94%}}
+.frame.ok{transform:scale(.94)}.frame.ok i{border-color:#10B981}.frame.ok .laser{display:none}
+.frame.ok:before{background:rgba(16,185,129,.22);animation:none}
+.cst{position:absolute;z-index:2;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);text-align:center;color:#fff;font-weight:700;font-size:16px;padding:0 30px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pb{height:6px;border-radius:6px;background:rgba(255,255,255,.25);margin:14px auto 0;max-width:260px;overflow:hidden}.pb u{display:block;height:100%;width:0;background:linear-gradient(90deg,#0F62FE,#10B981);border-radius:6px}
+.cerr{position:absolute;inset:0;z-index:3;background:rgba(15,23,42,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:12px}
+.cerr p{font-size:14px;line-height:1.6;max-width:320px;opacity:.9}
+.gate{z-index:70;background:linear-gradient(160deg,#047857,#10B981 55%,#0F62FE);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.doors{position:relative;width:240px;height:210px;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.2);display:grid;place-items:center;margin-bottom:28px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.doors i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#E2E8F0,#94A3B8);transition:transform .9s cubic-bezier(.6,0,.2,1) .35s;z-index:2}
+.doors i:first-child{left:0;box-shadow:inset -4px 0 0 rgba(15,23,42,.18)}.doors i:nth-child(2){right:0;box-shadow:inset 4px 0 0 rgba(15,23,42,.18)}
+.gate.on .doors i:first-child{transform:translateX(-101%)}.gate.on .doors i:nth-child(2){transform:translateX(101%)}
+.doors svg{width:92px;height:92px;stroke-width:2.6;z-index:1}.doors path{stroke-dasharray:80;stroke-dashoffset:80}.gate.on .doors path{animation:dr .5s 1s forwards}
+.ov.sd{z-index:55;align-items:stretch;justify-content:flex-end}
+.dr{width:min(84vw,340px);height:100%;background:var(--c);transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.9,.3,1);padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 24px;overflow-y:auto;box-shadow:-12px 0 40px rgba(0,0,0,.28)}
+.ov.on .dr{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sec{font-size:12px;font-weight:700;color:var(--m);margin:22px 4px 10px;letter-spacing:.4px}
+.dr .set{background:var(--bg);box-shadow:none}.dr .set>span:first-child{display:flex;align-items:center;gap:10px}
+.ddb{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--bg);border:1.5px solid var(--l);font-weight:600;font-size:14px;transition:border-color .2s}
+.dd.open .ddb{border-color:var(--p)}.ddb>span:nth-child(2){flex:1;text-align:left}.chev{transition:transform .3s;color:var(--m)}.dd.open .chev{transform:rotate(180deg)}
+.lc{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.ddl{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .25s,margin .25s;background:var(--bg);border-radius:16px}
+.dd.open .ddl{max-height:240px;opacity:1;margin-top:8px}
+.ddo{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;font-size:14px;font-weight:600;text-align:left;transition:background .15s}
+.ddo:active{background:var(--soft)}.ddo>span:nth-child(2){flex:1}.ddo svg{width:18px;height:18px;color:var(--g);opacity:0}.ddo.on svg{opacity:1}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);transform:translate(-50%,-90px);z-index:90;background:#0F172A;color:#fff;padding:12px 18px;border-radius:16px;font-size:13px;font-weight:600;transition:.35s;max-width:88%;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 #qrbox{display:grid;place-items:center;margin:16px auto;padding:14px;background:#fff;border-radius:18px;width:fit-content;border:1px solid var(--l)}
@@ -108,7 +159,7 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 <header>
   <div class="hrow">
     <div class="logo" id="logo"><i><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg></i>სამგზავრო დამხმარე</div>
-    <button class="ib" id="scan" aria-label="სკანერი"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></button>
+    <button class="ib" id="menu" aria-label="მენიუ"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   </div>
   <div class="banner" id="banner"><div><small>უფასო გადაჯდომის დრო</small><b id="clock">01:30:00</b></div><div style="text-align:right"><small>უფასო მგზავრობა: <span id="left">3/3</span></small><div class="dots" id="dots" style="justify-content:flex-end"></div></div></div>
 </header>
@@ -125,14 +176,14 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
  </section>
 
  <section class="view on" id="v1">
-  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="მარშრუტი, უბანი ან ქუჩა…" inputmode="search"></div>
+  <div class="search" id="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="მარშრუტი, უბანი ან ქუჩა…" inputmode="search"></div>
   <div class="pills" id="pills"></div>
   <div id="list"></div>
  </section>
 
  <section class="view" id="v2">
   <div class="pbox" style="text-align:center">
-    <div class="av" id="av"><span id="ini"></span><em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></div>
+    <div class="av" id="av"><span id="ini" data-nt></span><em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></div>
     <input type="file" id="file" accept="image/*" hidden>
     <div class="avs" id="avs"></div>
     <label style="text-align:left">სახელი და გვარი</label><input class="inp" id="nm" style="width:100%">
@@ -155,7 +206,7 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 
 <div class="ov" id="sheetOv"><div class="sheet"><div class="grab"></div>
   <div style="display:flex;gap:14px;align-items:center"><div class="badge" id="sB"></div><div class="ci"><b id="sT"></b><span id="sR"></span></div></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0;padding:16px;border-radius:18px;background:#F1F5F9"><span style="color:var(--m);font-size:13px">გადასახდელი თანხა:</span><b id="sF" style="font-size:18px"></b></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0;padding:16px;border-radius:18px;background:var(--soft2)"><span style="color:var(--m);font-size:13px">გადასახდელი თანხა:</span><b id="sF" style="font-size:18px"></b></div>
   <div style="display:flex;gap:10px"><button class="btn o" id="sX" style="flex:1">გაუქმება</button><button class="btn" id="sP" style="flex:2">გადახდა</button></div>
 </div></div>
 
@@ -164,14 +215,52 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 <div class="ov mid" id="qrOv"><div class="mod"><b style="font-size:17px">დემო QR კოდი</b><div style="color:var(--m);font-size:13px;margin-top:4px">დაასკანერეთ ტელეფონის კამერით</div><div id="qrbox"></div><div class="url" id="qurl"></div><button class="btn w" id="qX">დახურვა</button></div></div>
 
 <div class="ov succ" id="succ"><svg class="ck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48"/><path d="M38 62l16 16 30-34"/></svg><div class="big" id="scT" style="font-size:24px;margin-top:20px"></div><p id="scD" style="opacity:.92;font-size:14px;line-height:1.6;max-width:300px"></p><button class="btn w" id="scX" style="background:#fff;color:#047857;margin-top:28px;max-width:300px;box-shadow:none">კარგი</button></div>
+<div class="ov cam" id="cam"><video id="vid" autoplay playsinline muted></video>
+<div class="ctop"><span>მეტროს QR კოდის სკანირება</span><button class="ib" id="camX" aria-label="დახურვა"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="frame" id="frame"><i></i><i></i><i></i><i></i><s class="laser"></s></div>
+<div class="cst"><div id="cmsg">კამერა ირთვება…</div><div class="pb"><u id="pbar"></u></div></div>
+<div class="cerr" id="cerr"><b style="font-size:18px">კამერაზე წვდომა ვერ მოხერხდა</b><p>დაუშვით კამერის გამოყენება ბრაუზერის პარამეტრებში (საჭიროა HTTPS) და სცადეთ თავიდან.</p><button class="btn" id="cretry" style="width:240px">თავიდან ცდა</button><button class="btn o" id="cdemo" style="width:240px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">გაგრძელება კამერის გარეშე (დემო)</button></div></div>
+<div class="ov gate" id="gate"><div class="doors"><i></i><i></i><svg viewBox="0 0 24 24" style="color:#fff"><path d="M5 13l4 4L19 7"/></svg></div><div class="big" style="font-size:28px">კარები გაიღო!</div><p id="gP" style="font-weight:700;font-size:16px;margin-top:6px"></p><p id="gD" style="opacity:.92;font-size:14px;line-height:1.6;max-width:300px;margin-top:8px"></p><button class="btn w" id="gX" style="background:#fff;color:#047857;margin-top:28px;max-width:300px;box-shadow:none">მობრძანდით</button></div>
+<div class="ov sd" id="sd"><aside class="dr">
+<div class="dh"><div class="logo"><i><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg></i>სამგზავრო დამხმარე</div><button class="ib" id="sdX" aria-label="დახურვა"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="sec">გარეგნობა</div>
+<button class="set" id="dm"><span><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>ბნელი რეჟიმი</span><span class="tg" id="dmTg"></span></button>
+<div class="sec">ენა</div>
+<div class="dd" id="dd"><button class="ddb" id="ddb"><span class="lc" id="ddc" data-nt>KA</span><span id="ddn" data-nt>ქართული</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddl" id="ddl"></div></div>
+</aside></div>
 <div id="toast"></div>
 </div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const BUS=[[301,'პოლიტექნიკური','ვარკეთილი'],[302,'დიდი დიღომი','უნივერსიტეტის მაღლივი კორპუსი'],[304,'გლდანი','ვაკე'],[306,'მუხიანი','ორთაჭალა'],[308,'გლდანი','ბარათაშვილის ქ.'],[310,'დიღმის მასივი','ვაგზლის მოედანი'],[314,'დიდი დიღომი','ბარათაშვილის ქ.'],[320,'ვაზისუბანი','ვაკე'],[323,'გლდანი','თავისუფლების მოედანი'],[337,'აეროპორტი','ვაგზლის მოედანი'],[345,'ისანი','ვაკე'],[351,'საბურთალო','ორთაჭალა'],[359,'ვაკე','ვარკეთილი'],[383,'დიდი დიღომი','ვაკე'],[388,'ნუცუბიძის პლატო','ბარათაშვილის ქ.'],[392,'გლდანი','საბურთალო']].map(a=>({n:a[0],a:a[1],b:a[2],t:'b'}));
-const MIN=[[401,'ავჭალა','რუსთაველის მეტრო'],[405,'ლილო','ვარკეთილი'],[422,'თემქა','სადგურის მოედანი'],[431,'ვაზისუბანი','დიდუბე'],[442,'სანზონა','ისანი'],[450,'მთაწმინდა','ვერის პარკი'],[457,'გლდანი','ნაძალადევი'],[462,'ვარკეთილი','სამგორი'],[466,'დიღომი','ვაკე'],[472,'საბურთალო','ავლაბარი'],[476,'ორთაჭალა','ფონიჭალა'],[493,'სოლოლაკი','ზაჰესი'],[504,'ლოტკინი','დიდუბე'],[512,'გლდანის ტბა','ბეღლეთი'],[518,'წყნეთი','საბურთალო'],[531,'ვაშლიჯვარი','თელავის ქ.'],[534,'ისანი','სამგორი'],[540,'ვარკეთილი','ლილო'],[547,'ნუცუბიძე','მთაწმინდა'],[550,'კრწანისი','ავლაბარი']].map(a=>({n:a[0],a:a[1],b:a[2],t:'m'}));
-const ALL=[...BUS,...MIN];
+const KN={301:['პოლიტექნიკური','ვარკეთილი'],302:['დიდი დიღომი','უნივერსიტეტის მაღლივი კორპუსი'],304:['გლდანი','ვაკე'],306:['მუხიანი','ორთაჭალა'],308:['გლდანი','ბარათაშვილის ქ.'],310:['დიღმის მასივი','ვაგზლის მოედანი'],314:['დიდი დიღომი','ბარათაშვილის ქ.'],320:['ვაზისუბანი','ვაკე'],323:['გლდანი','თავისუფლების მოედანი'],337:['აეროპორტი','ვაგზლის მოედანი'],345:['ისანი','ვაკე'],351:['საბურთალო','ორთაჭალა'],359:['ვაკე','ვარკეთილი'],383:['დიდი დიღომი','ვაკე'],388:['ნუცუბიძის პლატო','ბარათაშვილის ქ.'],392:['გლდანი','საბურთალო'],401:['ავჭალა','რუსთაველის მეტრო'],405:['ლილო','ვარკეთილი'],422:['თემქა','სადგურის მოედანი'],431:['ვაზისუბანი','დიდუბე'],442:['სანზონა','ისანი'],450:['მთაწმინდა','ვერის პარკი'],457:['გლდანი','ნაძალადევი'],462:['ვარკეთილი','სამგორი'],466:['დიღომი','ვაკე'],472:['საბურთალო','ავლაბარი'],476:['ორთაჭალა','ფონიჭალა'],493:['სოლოლაკი','ზაჰესი'],504:['ლოტკინი','დიდუბე'],512:['გლდანის ტბა','ბეღლეთი'],518:['წყნეთი','საბურთალო'],531:['ვაშლიჯვარი','თელავის ქ.'],534:['ისანი','სამგორი'],540:['ვარკეთილი','ლილო'],547:['ნუცუბიძე','მთაწმინდა'],550:['კრწანისი','ავლაბარი']};
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PL=['ვაკე','საბურთალო','გლდანი','ვარკეთილი','დიღომი','დიდუბე','ისანი','სამგორი','ნაძალადევი','ავლაბარი','სოლოლაკი','მთაწმინდა','ვერე','ფონიჭალა','ორთაჭალა','ლილო','თემქა','ვაზისუბანი','მუხიანი','ავჭალა','დიღმის მასივი','ვაგზლის მოედანი','თავისუფლების მოედანი','რუსთაველის მეტრო','აეროპორტი','ვაშლიჯვარი','კრწანისი','წყნეთი','ბეღლეთი','ლოტკინი'];
+const rnd=(n,k)=>{let x=Math.imul(n^Math.imul(k,0x9E3779B1),0x85EBCA6B);x^=x>>>13;x=Math.imul(x,0xC2B2AE35);x^=x>>>16;return(x>>>0)/4294967296};
+const pick=n=>{const i=Math.floor(rnd(n,1)*PL.length);let j=Math.floor(rnd(n,2)*(PL.length-1));if(j>=i)j++;return[PL[i],PL[j]]};
+const mk=(ns,t)=>ns.map(n=>{const k=KN[n]||pick(n);return{n,a:k[0],b:k[1],t}});
+const BUS=mk([101,102,107,...rng(292,399)],'b');
+const MIN=mk([...rng(400,562),567,576,580,582],'m');
+const rt=x=>x.a?x.a+' – '+x.b:'მარშრუტი №'+x.n;
+const TN={b:'ავტობუსი',m:'მიკროავტობუსი',i:'საქალაქთაშორისო'};
+const INT=[
+{n:'R20',lab:'№20',a:'ისნის მეტრო',b:'რუსთავი',f:1.5,s:'ისნის მეტრო'},
+{n:'R21',lab:'№21',a:'სპორტის სასახლე',b:'რუსთავი',f:2.5,s:'სპორტის სასახლე'},
+{n:'R22',lab:'№22',a:'დიდუბის მეტრო',b:'რუსთავი',f:2.5,s:'დიდუბის მეტრო'},
+{n:'R23',lab:'№23',a:'უნივერსიტეტის მაღლივი კორპუსი',b:'რუსთავი',f:2.5,s:'უნივერსიტეტის მაღლივი კორპუსი'},
+{n:'R24',lab:'№24',a:'ცენტრალური რკინიგზის სადგური',b:'რუსთავი',f:2.5,s:'ცენტრალური რკინიგზის სადგური'},
+{n:'RMB',lab:'რუსთავი',a:'სადგურის მოედანი / ისანი / დიდუბე',b:'რუსთავი (მიკროავტობუსი)',f:3,s:'სადგურის მოედანი, ისანი, დიდუბე'},
+{n:'MTS',lab:'მცხეთა',a:'დიდუბის ავტოსადგური',b:'მცხეთა',f:2,s:'დიდუბის ავტოსადგური'},
+{n:'GRI',lab:'გორი',a:'დიდუბის ავტოსადგური',b:'გორი',f:6,s:'დიდუბის ავტოსადგური'},
+{n:'BRJ',lab:'ბორჯომი',a:'დიდუბის ავტოსადგური',b:'ბორჯომი',f:15,s:'დიდუბის ავტოსადგური'},
+{n:'KZB',lab:'ყაზბეგი',a:'დიდუბის ავტოსადგური',b:'ყაზბეგი (სტეფანწმინდა)',f:20,s:'დიდუბის ავტოსადგური'},
+{n:'GDA',lab:'გუდაური',a:'დიდუბის ავტოსადგური',b:'გუდაური',f:15,s:'დიდუბის ავტოსადგური'},
+{n:'KUT',lab:'ქუთაისი',a:'დიდუბის ავტოსადგური',b:'ქუთაისი',f:25,s:'დიდუბის ავტოსადგური'},
+{n:'BTM',lab:'ბათუმი',a:'დიდუბის ავტოსადგური',b:'ბათუმი',f:30,s:'დიდუბის ავტოსადგური'},
+{n:'SIG',lab:'სიღნაღი',a:'სამგორის ავტოსადგური (ნავთლუღი)',b:'სიღნაღი',f:15,s:'ნავთლუღის ავტოსადგური, სამგორი'},
+{n:'TEL',lab:'თელავი',a:'სამგორის ავტოსადგური (ნავთლუღი)',b:'თელავი',f:15,s:'ნავთლუღის ავტოსადგური, სამგორი'}
+].map(o=>({t:'i',...o}));
+const ALL=[...BUS,...MIN,...INT];
 const PM={bog:{n:'საქართველოს ბანკი',s:'•••• 4829',c:'linear-gradient(135deg,#F97316,#EA580C)',l:'BoG'},tbc:{n:'თიბისი ბანკი',s:'•••• 9104',c:'linear-gradient(135deg,#00A3E0,#0F62FE)',l:'TBC'},gp:{n:'Google Pay',s:'დაკავშირებულია',c:'linear-gradient(135deg,#4285F4,#34A853)',l:'G Pay'}};
 const AVG=['linear-gradient(135deg,#0F62FE,#10B981)','linear-gradient(135deg,#F97316,#FACC15)','linear-gradient(135deg,#8B5CF6,#EC4899)','linear-gradient(135deg,#0EA5E9,#6366F1)'];
 const DEF={bal:3.79,pass:null,trips:[],name:'გიორგი ბერიძე',email:'giorgi.beridze@example.ge',av:{p:0},pm:'tbc',auto:false};
@@ -200,8 +289,8 @@ function render(){
   $('#viaTxt').textContent='გადახდის მეთოდი: '+PM[S.pm].n+' '+PM[S.pm].s;
   $('#chips').innerHTML=[2,5,10,20].map(v=>`<button class="chip ${v==topSel?'on':''}" data-v="${v}">+${v} ₾</button>`).join('');
   $$('.chip').forEach(c=>c.onclick=()=>{topSel=+c.dataset.v;$('#cust').value='';add(topSel)});
-  $('#trips').innerHTML=S.trips.length?S.trips.slice(0,30).map(t=>`<div class="trip"><div class="badge ${t.t=='m'?'m':''}" style="min-width:52px;height:40px;font-size:14px">№${t.n}</div><div class="ci"><b>${t.a} – ${t.b}</b><span>${t.d}</span></div><div style="text-align:right"><div class="tb ${t.f?'f':''}">${t.f?'უფასო გადაჯდომა':'გადახდილი'}</div><div style="font-size:12px;font-weight:700;margin-top:4px">${t.f?'0.00 ₾':'−1.00 ₾'}</div></div></div>`).join(''):'<div class="empty">მგზავრობები ჯერ არ გაქვთ</div>';
-  $('#pills').innerHTML=[['all','ყველა'],['b','ავტობუსი'],['m','მიკროავტობუსი']].map(([k,l])=>`<button class="pill ${flt==k?'on':''}" data-k="${k}">${l}</button>`).join('');
+  $('#trips').innerHTML=S.trips.length?S.trips.slice(0,30).map(t=>`<div class="trip"><div class="badge ${t.t=='m'||t.t=='i'||t.t=='t'?t.t:''}" style="min-width:52px;height:40px;font-size:${t.t=='i'||t.t=='t'?11:14}px">${t.lab||'№'+t.n}</div><div class="ci"><b>${rt(t)}</b><span>${t.d}</span></div><div style="text-align:right"><div class="tb ${t.f?'f':''}">${t.f?'უფასო გადაჯდომა':'გადახდილი'}</div><div style="font-size:12px;font-weight:700;margin-top:4px">${t.f?'0.00 ₾':'−'+fmt(t.p||1)}</div></div></div>`).join(''):'<div class="empty">მგზავრობები ჯერ არ გაქვთ</div>';
+  $('#pills').innerHTML=[['all','ყველა'],['b','ავტობუსი'],['m','მიკროავტობუსი'],['t','მატარებელი'],['i','საქალაქთაშორისო']].map(([k,l])=>`<button class="pill ${flt==k?'on':''}" data-k="${k}">${l}</button>`).join('');
   $$('.pill').forEach(p=>p.onclick=()=>{flt=p.dataset.k;render()});
   list();
   $('#pms').innerHTML=Object.entries(PM).map(([k,m])=>`<button class="pm ${S.pm==k?'on':''}" data-k="${k}"><div class="logo2" style="background:${m.c}">${m.l}</div><div class="ci"><b>${m.n}</b><span>${m.s}</span></div><span class="radio"></span></button>`).join('');
@@ -211,17 +300,19 @@ function render(){
 }
 function list(){
   const q=$('#q').value.trim().toLowerCase(),f=active();
+  $('#sb').style.display=flt=='t'?'none':'';
+  if(flt=='t'){$('#list').innerHTML=trainPanel(f);$('#enter').onclick=startScan;return}
   const r=ALL.filter(x=>(flt=='all'||x.t==flt)&&(!q||String(x.n).includes(q)||(x.a+' '+x.b).toLowerCase().includes(q)));
-  $('#list').innerHTML=r.length?r.map(x=>`<button class="card" data-n="${x.n}"><div class="badge ${x.t=='m'?'m':''}">№${x.n}</div><div class="ci"><b>${x.a} – ${x.b}</b><span class="tp">${x.t=='b'?'ავტობუსი':'მიკროავტობუსი'}</span></div><span class="fare ${f?'free':''}">${f?'უფასო':'1.00 ₾'}</span></button>`).join(''):'<div class="empty">მარშრუტი ვერ მოიძებნა. სცადეთ სხვა ნომერი ან უბნის სახელი.</div>';
-  $$('.card').forEach(c=>c.onclick=()=>openSheet(+c.dataset.n));
+  $('#list').innerHTML=r.length?r.map(x=>`<button class="card" data-n="${x.n}"><div class="badge ${x.t=='m'||x.t=='i'?x.t:''}">${x.lab||'№'+x.n}</div><div class="ci"><b>${rt(x)}</b><span class="tp">${TN[x.t]}</span></div><span class="fare ${f&&x.t!='i'?'free':''}">${x.t=='i'?fmt(x.f):f?'უფასო':'1.00 ₾'}</span></button>`).join(''):'<div class="empty">მარშრუტი ვერ მოიძებნა. სცადეთ სხვა ნომერი ან უბნის სახელი.</div>';
+  $$('.card').forEach(c=>c.onclick=()=>openSheet(c.dataset.n));
 }
 $('#q').oninput=list;
 
 function openSheet(n){
   cur=ALL.find(x=>x.n==n);if(!cur)return;
-  $('#sB').textContent='№'+cur.n;$('#sB').className='badge '+(cur.t=='m'?'m':'');
-  $('#sT').textContent=cur.t=='b'?'ავტობუსი':'მიკროავტობუსი';$('#sR').textContent=cur.a+' – '+cur.b;
-  const f=active();$('#sF').textContent=f?'0.00 ₾ (უფასო გადაჯდომა)':'1.00 ₾';$('#sF').style.color=f?'#047857':'';
+  $('#sB').textContent=cur.lab||'№'+cur.n;$('#sB').className='badge '+(cur.t=='m'||cur.t=='i'?cur.t:'');
+  $('#sT').textContent=TN[cur.t];$('#sR').textContent=rt(cur)+(cur.t=='i'?' · გასვლა: '+cur.s:'');
+  const f=active()&&cur.t!='i';$('#sF').textContent=cur.t=='i'?fmt(cur.f):f?'0.00 ₾ (უფასო გადაჯდომა)':'1.00 ₾';$('#sF').style.color=f?'var(--gt)':'';
   ov('#sheetOv',1);
 }
 $('#sX').onclick=()=>ov('#sheetOv',0);
@@ -229,12 +320,13 @@ $('#sheetOv').onclick=e=>{if(e.target.id=='sheetOv')ov('#sheetOv',0)};
 
 function pay(){
   const now=new Date(),d=`${p2(now.getDate())}.${p2(now.getMonth()+1)} · ${p2(now.getHours())}:${p2(now.getMinutes())}`;
-  let free=active();
-  if(!free&&S.bal<1){
-    if(S.auto){S.bal+=5;toast('ავტომატური შევსება: +5.00 ₾ ('+PM[S.pm].n+')')}
-    else{ov('#sheetOv',0);confirmM('არასაკმარისი ბალანსი','მგზავრობისთვის საჭიროა 1.00 ₾. შეავსეთ ბალანსი და სცადეთ თავიდან.','შევსება',()=>{tab(0);$('#cust').focus()});return}
+  const it=cur.t=='i',fare=it?cur.f:1;let free=!it&&active();
+  if(!free&&S.bal<fare){
+    if(S.auto){const ad=Math.max(5,Math.ceil(fare-S.bal));S.bal+=ad;toast('ავტომატური შევსება: +'+ad.toFixed(2)+' ₾ ('+PM[S.pm].n+')')}
+    else{ov('#sheetOv',0);confirmM('არასაკმარისი ბალანსი','მგზავრობისთვის საჭიროა '+fmt(fare)+'. შეავსეთ ბალანსი და სცადეთ თავიდან.','შევსება',()=>{tab(0);$('#cust').focus()});return}
   }
   ov('#sheetOv',0);
+  if(it){S.bal-=fare;S.trips.unshift({...cur,d,f:0,p:fare});done('გადახდა წარმატებით შესრულდა!','გადახდილია '+fmt(fare)+'. საქალაქთაშორისო მარშრუტებზე 90 წუთიანი უფასო გადაჯდომა არ მოქმედებს.');save();render();tick();return}
   if(free){S.pass.left--;S.trips.unshift({...cur,d,f:1});done('უფასო გადაჯდომა დადასტურებულია! (0.00 ₾)',S.pass.left>0?`დარჩენილია კიდევ ${S.pass.left} უფასო მგზავრობა.`:'უფასო მგზავრობები ამოიწურა. შემდეგი მგზავრობა 1.00 ₾ დაგიჯდებათ.')}
   else{S.bal-=1;S.pass={end:Date.now()+90*60000,left:3};S.trips.unshift({...cur,d,f:0});done('გადახდა წარმატებით შესრულდა!','საათნახევრის განმავლობაში შეგიძლიათ უფასოდ ისარგებლოთ კიდევ 3 ნებისმიერი ავტობუსით ან მიკროავტობუსით.')}
   save();render();tick();
@@ -280,11 +372,202 @@ const base=()=>location.href.split('?')[0].split('#')[0];
 $('#showqr').onclick=()=>qr(base()+'?route=301');
 $('#qX').onclick=()=>ov('#qrOv',0);
 let taps=0,tt;$('#logo').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,700);if(taps>=3){taps=0;qr(location.href)}};
-$('#scan').onclick=()=>{toast('QR კოდი სკანირდება…');setTimeout(()=>{const r=ALL[Math.floor(Math.random()*ALL.length)];toast('ნაპოვნია: №'+r.n);openSheet(r.n)},1100)};
 
-render();tick();
+function trainPanel(f){
+  return `<div class="trn"><div class="tin"><i><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></svg></i><div><b>მეტროთი მგზავრობა</b><span>დაასკანერეთ QR კოდი შესასვლელთან და კარები გაიღება, გადახდა ბალანსიდან ავტომატურად ჩამოიჭრება. ერთი გადახდა = 90 წუთი უფასო გადაჯდომა.</span></div></div>
+  <button class="bigb" id="enter"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>მეტროში შესვლა (QR სკანირება)</button>
+  <div class="tn ${f?'g':''}">${f?`უფასო გადაჯდომა აქტიურია (${S.pass.left}/3) · შესვლა 0.00 ₾`:'შესვლის ფასი: 1.00 ₾'}</div></div>`;
+}
+let stream=null,scanT=[],scanId=0;
+function stopCam(){scanT.forEach(clearTimeout);scanT=[];if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$('#vid');v.srcObject=null}
+function closeCam(){scanId++;stopCam();ov('#cam',0)}
+function runScan(){
+  const fr=$('#frame'),bar=$('#pbar'),msg=$('#cmsg');
+  fr.classList.remove('ok');msg.textContent='მოძებნეთ QR კოდი…';
+  bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 3s linear';bar.style.width='100%';
+  scanT=[setTimeout(()=>{fr.classList.add('ok');msg.textContent='QR კოდი ამოცნობილია';if(navigator.vibrate)navigator.vibrate(40)},1100),
+   setTimeout(()=>{msg.textContent='მიმდინარეობს შემოწმება…'},2000),
+   setTimeout(()=>{closeCam();enter()},3000)];
+}
+async function startScan(){
+  if(!active()&&S.bal<1&&!S.auto){confirmM('არასაკმარისი ბალანსი','მეტროში შესასვლელად საჭიროა 1.00 ₾. შეავსეთ ბალანსი და სცადეთ თავიდან.','შევსება',()=>{tab(0);$('#cust').focus()});return}
+  const id=++scanId;stopCam();$('#cerr').style.display='none';$('#frame').classList.remove('ok');$('#cmsg').textContent='კამერა ირთვება…';$('#pbar').style.transition='none';$('#pbar').style.width='0';
+  ov('#cam',1);
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no camera api');
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    if(id!==scanId){st.getTracks().forEach(t=>t.stop());return}
+    stream=st;const v=$('#vid');v.srcObject=st;try{await v.play()}catch(e){}
+    if(id!==scanId)return;
+    runScan();
+  }catch(e){if(id===scanId)$('#cerr').style.display='flex'}
+}
+$('#camX').onclick=closeCam;
+$('#cretry').onclick=startScan;
+$('#cdemo').onclick=()=>{$('#cerr').style.display='none';scanId++;runScan()};
+function enter(){
+  const n=new Date(),d=`${p2(n.getDate())}.${p2(n.getMonth()+1)} · ${p2(n.getHours())}:${p2(n.getMinutes())}`,r={n:'MET',lab:'მეტრო',t:'t',a:'მეტროს შესასვლელი',b:'QR სკანირება'};
+  let free=active(),tx,sb;
+  if(!free&&S.bal<1){
+    if(S.auto){S.bal+=5;toast('ავტომატური შევსება: +5.00 ₾ ('+PM[S.pm].n+')')}
+    else{toast('არასაკმარისი ბალანსი — კარები დაკეტილია');return}
+  }
+  if(free){S.pass.left--;S.trips.unshift({...r,d,f:1});tx='უფასო გადაჯდომა დადასტურებულია! (0.00 ₾)';sb=S.pass.left>0?`დარჩენილია კიდევ ${S.pass.left} უფასო მგზავრობა.`:'უფასო მგზავრობები ამოიწურა. შემდეგი მგზავრობა 1.00 ₾ დაგიჯდებათ.'}
+  else{S.bal-=1;S.pass={end:Date.now()+90*60000,left:3};S.trips.unshift({...r,d,f:0,p:1});tx='გადახდა წარმატებით შესრულდა!';sb='საათნახევრის განმავლობაში შეგიძლიათ უფასოდ ისარგებლოთ კიდევ 3 ნებისმიერი ავტობუსით, მიკროავტობუსით ან მეტროთი.'}
+  save();render();tick();
+  $('#gP').textContent=tx;$('#gD').textContent=sb;ov('#gate',1);
+  if(navigator.vibrate)navigator.vibrate([60,40,60]);
+}
+$('#gX').onclick=()=>ov('#gate',0);
+/*TR*/
+let LANG=(()=>{try{return localStorage.getItem('sd_lang')||'ka'}catch(e){return'ka'}})();
+const TT=[
+['სამგზავრო დამხმარე','Travel Assistant','Помощник пассажира'],
+['მეტროს QR კოდის სკანირება','Metro QR scan','Сканирование QR метро'],
+['უფასო გადაჯდომის დრო','Free transfer time','Время бесплатной пересадки'],
+['უფასო მგზავრობა:','Free rides:','Бесплатных поездок:'],
+['90 წუთიანი უფასო გადაჯდომა: არააქტიური','90-minute free transfer: inactive','90-минутная бесплатная пересадка: не активна'],
+['უფასო გადაჯდომა აქტიურია','Free transfer active','Бесплатная пересадка активна'],
+['90 წუთიანი უფასო გადაჯდომა დასრულდა','The 90-minute free transfer has ended','90-минутная бесплатная пересадка закончилась'],
+['ბალანსის შევსება','Top up balance','Пополнение баланса'],
+['ბოლო მგზავრობები','Recent trips','Последние поездки'],
+['მარშრუტი, უბანი ან ქუჩა…','Route, district or street…','Маршрут, район или улица…'],
+['სხვა თანხა, ₾','Other amount, ₾','Другая сумма, ₾'],
+['სახელი და გვარი','Full name','Имя и фамилия'],
+['ელ-ფოსტა','Email','Эл. почта'],
+['გადახდის მეთოდები','Payment methods','Способы оплаты'],
+['გადახდის მეთოდი:','Payment method:','Способ оплаты:'],
+['ძირითადი მეთოდი:','Default method:','Основной способ:'],
+['პარამეტრები','Settings','Настройки'],
+['ავტომატური შევსება ჩართულია','Auto top-up is on','Автопополнение включено'],
+['ავტომატური შევსება გამორთულია','Auto top-up is off','Автопополнение выключено'],
+['ავტომატური შევსება:','Auto top-up:','Автопополнение:'],
+['ავტომატური შევსება','Auto top-up','Автопополнение'],
+['როცა ბალანსი 1 ₾-ზე ნაკლებია','When balance is below 1 ₾','Когда баланс меньше 1 ₾'],
+['დემო QR კოდის ჩვენება','Show demo QR code','Показать демо QR-код'],
+['დემო QR კოდი','Demo QR code','Демо QR-код'],
+['დაასკანერეთ ტელეფონის კამერით','Scan with your phone camera','Отсканируйте камерой телефона'],
+['დემოს განულება','Reset demo','Сбросить демо'],
+['დემო განულებულია','Demo has been reset','Демо сброшено'],
+['ბალანსი დაუბრუნდება 3.79 ₾-ს, ისტორია და უფასო გადაჯდომა წაიშლება.','Balance will return to 3.79 ₾; history and free transfers will be cleared.','Баланс вернётся к 3.79 ₾, история и бесплатная пересадка будут удалены.'],
+['განულება','Reset','Сбросить'],
+['ნამდვილად გსურთ ანგარიშიდან გასვლა?','Are you sure you want to log out?','Вы уверены, что хотите выйти из аккаунта?'],
+['თქვენ გამოხვედით ანგარიშიდან (დემო)','You have logged out (demo)','Вы вышли из аккаунта (демо)'],
+['გასვლა:','Departs:','Отправление:'],
+['გასვლა','Log out','Выйти'],
+['მთავარი','Home','Главная'],
+['ბალანსი','Balance','Баланс'],
+['ჩემი პროფილი','My profile','Мой профиль'],
+['მენიუ','Menu','Меню'],
+['გარეგნობა','Appearance','Внешний вид'],
+['ბნელი რეჟიმი','Dark mode','Тёмный режим'],
+['ენა','Language','Язык'],
+['გადასახდელი თანხა:','Amount to pay:','К оплате:'],
+['გაუქმება','Cancel','Отмена'],
+['გადახდა','Pay','Оплатить'],
+['დახურვა','Close','Закрыть'],
+['კარგი','OK','Хорошо'],
+['კამერა ირთვება…','Starting camera…','Запуск камеры…'],
+['კამერაზე წვდომა ვერ მოხერხდა','Camera access failed','Не удалось получить доступ к камере'],
+['დაუშვით კამერის გამოყენება ბრაუზერის პარამეტრებში (საჭიროა HTTPS) და სცადეთ თავიდან.','Allow camera access in your browser settings (HTTPS required) and try again.','Разрешите доступ к камере в настройках браузера (нужен HTTPS) и повторите попытку.'],
+['თავიდან ცდა','Try again','Повторить'],
+['გაგრძელება კამერის გარეშე (დემო)','Continue without camera (demo)','Продолжить без камеры (демо)'],
+['კარები გაიღო!','The doors are open!','Двери открыты!'],
+['მობრძანდით','Welcome aboard','Добро пожаловать'],
+['ავტობუსი','Bus','Автобус'],['მიკროავტობუსი','Minibus','Маршрутка'],['საქალაქთაშორისო','Intercity','Межгород'],['მატარებელი','Train','Поезд'],['ყველა','All','Все'],
+['საქართველოს ბანკი','Bank of Georgia','Банк Грузии'],['თიბისი ბანკი','TBC Bank','TBC Bank'],['დაკავშირებულია','Connected','Подключено'],
+['უფასო გადაჯდომა დადასტურებულია! (0.00 ₾)','Free transfer confirmed! (0.00 ₾)','Бесплатная пересадка подтверждена! (0.00 ₾)'],
+['უფასო გადაჯდომა','Free transfer','Бесплатная пересадка'],
+['გადახდილი','Paid','Оплачено'],
+['უფასო','Free','Бесплатно'],
+['მგზავრობები ჯერ არ გაქვთ','No trips yet','Поездок пока нет'],
+['მარშრუტი ვერ მოიძებნა. სცადეთ სხვა ნომერი ან უბნის სახელი.','Route not found. Try another number or district name.','Маршрут не найден. Попробуйте другой номер или название района.'],
+['მარშრუტი','Route','Маршрут'],
+['შეიყვანეთ სწორი თანხა','Enter a valid amount','Введите корректную сумму'],
+['დაემატა','added','добавлено'],
+['ფოტო განახლდა','Photo updated','Фото обновлено'],
+['ავატარი','Avatar','Аватар'],
+['არასაკმარისი ბალანსი — კარები დაკეტილია','Insufficient balance — doors are locked','Недостаточно средств — двери закрыты'],
+['არასაკმარისი ბალანსი','Insufficient balance','Недостаточно средств'],
+['მგზავრობისთვის საჭიროა','A ride requires','Для поездки нужно'],
+['მეტროში შესასვლელად საჭიროა','Metro entry requires','Для входа в метро нужно'],
+['შეავსეთ ბალანსი და სცადეთ თავიდან.','Top up your balance and try again.','Пополните баланс и повторите попытку.'],
+['შევსება','Top up','Пополнить'],
+['გადახდა წარმატებით შესრულდა!','Payment successful!','Оплата прошла успешно!'],
+['საათნახევრის განმავლობაში შეგიძლიათ უფასოდ ისარგებლოთ კიდევ 3 ნებისმიერი ავტობუსით ან მიკროავტობუსით.','For the next 90 minutes you can ride any 3 more buses or minibuses for free.','В течение полутора часов вы можете бесплатно проехать ещё на 3 любых автобусах или маршрутках.'],
+['საათნახევრის განმავლობაში შეგიძლიათ უფასოდ ისარგებლოთ კიდევ 3 ნებისმიერი ავტობუსით, მიკროავტობუსით ან მეტროთი.','For the next 90 minutes you can ride any 3 more buses, minibuses or metro trips for free.','В течение полутора часов вы можете бесплатно совершить ещё 3 поездки на автобусе, маршрутке или в метро.'],
+['უფასო მგზავრობები ამოიწურა. შემდეგი მგზავრობა 1.00 ₾ დაგიჯდებათ.','Free rides are used up. The next ride will cost 1.00 ₾.','Бесплатные поездки закончились. Следующая поездка будет стоить 1.00 ₾.'],
+['გადახდილია','Paid:','Оплачено:'],
+['საქალაქთაშორისო მარშრუტებზე 90 წუთიანი უფასო გადაჯდომა არ მოქმედებს.','The 90-minute free transfer does not apply to intercity routes.','На межгородних маршрутах 90-минутная бесплатная пересадка не действует.'],
+['მეტროთი მგზავრობა','Travelling by metro','Поездки на метро'],
+['დაასკანერეთ QR კოდი შესასვლელთან და კარები გაიღება, გადახდა ბალანსიდან ავტომატურად ჩამოიჭრება. ერთი გადახდა = 90 წუთი უფასო გადაჯდომა.','Scan the QR code at the entrance and the doors will open; payment is deducted from your balance automatically. One payment = 90 minutes of free transfers.','Отсканируйте QR-код у входа — двери откроются, а оплата спишется с баланса автоматически. Один платёж = 90 минут бесплатных пересадок.'],
+['მეტროში შესვლა (QR სკანირება)','Enter metro (scan QR)','Вход в метро (скан QR)'],
+['შესვლის ფასი:','Entry fare:','Стоимость входа:'],
+['შესვლა','entry','вход'],
+['მოძებნეთ QR კოდი…','Find the QR code…','Найдите QR-код…'],
+['QR კოდი ამოცნობილია','QR code recognized','QR-код распознан'],
+['მიმდინარეობს შემოწმება…','Verifying…','Проверка…'],
+['მეტროს შესასვლელი','Metro entrance','Вход в метро'],
+['QR სკანირება','QR scan','Скан QR'],
+['მეტრო','Metro','Метро'],
+['QR ვერ ჩაიტვირთა (საჭიროა ინტერნეტი)','QR failed to load (internet required)','QR не загрузился (нужен интернет)'],
+['დიღმის მასივი','Dighomi Massif','Дигомский массив'],['ვაგზლის მოედანი','Station Square','Вокзальная площадь'],['სადგურის მოედანი','Station Square','Вокзальная площадь'],
+['თავისუფლების მოედანი','Freedom Square','площадь Свободы'],['რუსთაველის მეტრო','Rustaveli Metro','метро Руставели'],['აეროპორტი','Airport','Аэропорт'],
+['პოლიტექნიკური','Polytechnic','Политех'],['უნივერსიტეტის მაღლივი კორპუსი','University High-Rise','Университетская высотка'],
+['ბარათაშვილის ქ.','Baratashvili St.','ул. Бараташвили'],['ნუცუბიძის პლატო','Nutsubidze Plateau','Плато Нуцубидзе'],['გლდანის ტბა','Gldani Lake','Озеро Глдани'],
+['ვერის პარკი','Vere Park','Парк Вере'],['თელავის ქ.','Telavi St.','ул. Телави'],['ისნის მეტრო','Isani Metro','Метро Исани'],['სპორტის სასახლე','Sports Palace','Дворец спорта'],
+['დიდუბის მეტრო','Didube Metro','Метро Дидубе'],['ცენტრალური რკინიგზის სადგური','Central Railway Station','Центральный вокзал'],
+['რუსთავი (მიკროავტობუსი)','Rustavi (minibus)','Рустави (маршрутка)'],['ყაზბეგი (სტეფანწმინდა)','Kazbegi (Stepantsminda)','Казбеги (Степанцминда)'],
+['დიდუბის ავტოსადგური','Didube Bus Station','Автовокзал Дидубе'],['სამგორის ავტოსადგური (ნავთლუღი)','Samgori Bus Station (Navtlughi)','Автовокзал Самгори (Навтлуги)'],
+['ნავთლუღის ავტოსადგური, სამგორი','Navtlughi Bus Station, Samgori','Автовокзал Навтлуги, Самгори']
+];
+const PT=[[/^დარჩენილია კიდევ (\d+) უფასო მგზავრობა\.$/,n=>['Free rides remaining: '+n+'.','Осталось бесплатных поездок: '+n+'.']]];
+const G=/[\u10D0-\u10FF]/,KAL='აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ';
+const TL={en:'a b g d e v z t i k l m n o p zh r s t u p k gh k sh ch ts dz ts ch kh j h'.split(' '),ru:'а б г д е в з т и к л м н о п ж р с т у п к г к ш ч ц дз ц ч х дж х'.split(' ')};
+const MAP={en:{},ru:{}},RE={};
+TT.forEach(([k,e,r])=>{MAP.en[k]=e;MAP.ru[k]=r});
+['en','ru'].forEach(l=>{RE[l]=new RegExp(Object.keys(MAP[l]).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g')});
+function translit(w,l){let o='';for(const c of w){const i=KAL.indexOf(c);o+=i<0?c:TL[l][i]}return o.charAt(0).toUpperCase()+o.slice(1)}
+function tr(s){
+  if(LANG=='ka'||!G.test(s))return s;
+  const l=LANG,i=l=='en'?0:1;
+  for(const [re,f] of PT){const m=s.match(re);if(m)return f(m[1])[i]}
+  s=s.replace(RE[l],(m,o,str)=>{const p=str[o-1],n=str[o+m.length];return((p&&G.test(p))||(n&&G.test(n)))?m:MAP[l][m]});
+  return s.replace(/[\u10D0-\u10FF]+/g,w=>translit(w,l));
+}
+/*/TR*/
+/*I18N*/
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const orig=new WeakMap(),outv=new WeakMap(),AT=['placeholder','aria-label','title'];
+function doText(n){
+  const p=n.parentNode;if(!p||p.nodeName=='SCRIPT'||p.nodeName=='STYLE'||(p.closest&&p.closest('[data-nt]')))return;
+  const v=n.nodeValue;let o=orig.get(n);if(o===undefined||v!==outv.get(n)){o=v;orig.set(n,o)}
+  const t=tr(o);if(t!==v)n.nodeValue=t;outv.set(n,t);
+}
+function doAttr(el){
+  if(el.closest&&el.closest('[data-nt]'))return;
+  for(const a of AT){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);el.__o=el.__o||{};const r=el.__o[a];const o=r&&r.out===v?r.o:v;const t=tr(o);if(t!==v)el.setAttribute(a,t);el.__o[a]={o,out:t}}
+}
+function walk(root){
+  if(root.nodeType==3){doText(root);return}
+  if(root.nodeType!=1)return;
+  doAttr(root);const w=document.createTreeWalker(root,5);let n;
+  while(n=w.nextNode())n.nodeType==3?doText(n):doAttr(n);
+}
+new MutationObserver(ms=>{if(LANG=='ka')return;for(const m of ms){if(m.type=='characterData')doText(m.target);else m.addedNodes.forEach(n=>walk(n))}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+const LGS=[['ka','KA','ქართული'],['en','EN','English'],['ru','RU','Русский']];
+$('#ddl').innerHTML=LGS.map(([k,c,n])=>`<button class="ddo" data-l="${k}"><span class="lc" data-nt>${c}</span><span data-nt>${n}</span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>`).join('');
+function syncLang(){const c=LGS.find(x=>x[0]==LANG);$('#ddc').textContent=c[1];$('#ddn').textContent=c[2];$$('.ddo').forEach(b=>b.classList.toggle('on',b.dataset.l==LANG))}
+function setLang(l){LANG=l;LS('sd_lang',l);document.documentElement.lang=l;document.title=tr('სამგზავრო დამხმარე');walk(document.body);syncLang()}
+function setTheme(t){document.documentElement.dataset.theme=t;LS('sd_theme',t);$('#dmTg').classList.toggle('on',t=='dark');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='dark'?'#0B1220':'#0F62FE'}
+$('#dm').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+$('#menu').onclick=()=>ov('#sd',1);$('#sdX').onclick=()=>ov('#sd',0);$('#sd').onclick=e=>{if(e.target.id=='sd')ov('#sd',0)};
+$('#ddb').onclick=()=>$('#dd').classList.toggle('open');
+$$('.ddo').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);$('#dd').classList.remove('open')});
+/*/I18N*/
+render();tick();setLang(LANG);setTheme(document.documentElement.dataset.theme||'light');
 const P=new URLSearchParams(location.search),dl=P.get('bus')||P.get('route');
-if(dl&&ALL.some(x=>x.n==dl)){tab(1);setTimeout(()=>openSheet(+dl),400)}
+if(dl&&ALL.some(x=>x.n==dl)){tab(1);setTimeout(()=>openSheet(dl),400)}
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))}
