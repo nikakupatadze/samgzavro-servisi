@@ -1,12 +1,12 @@
 {
-  "id": "/samgzavro-servisi/",
-  "name": "სამგზავრო დამხმარე",
-  "short_name": "მგზავრი",
+  "id": "./index.html",
+  "name": "მგზავრიმე",
+  "short_name": "მგზავრიმე",
   "description": "თბილისის საზოგადოებრივი ტრანსპორტის გადახდისა და დამხმარე აპლიკაცია",
   "lang": "ka",
   "dir": "ltr",
-  "start_url": "/samgzavro-servisi/",
-  "scope": "/samgzavro-servisi/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F8FAFC",
@@ -14,8 +14,17 @@
   "handle_links": "preferred",
   "capture_links": "existing-client-navigate",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
