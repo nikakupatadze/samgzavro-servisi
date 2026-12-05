@@ -8,11 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="მგზავრი">
+<meta name="apple-mobile-web-app-title" content="მგზავრიმე">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<title>სამგზავრო დამხმარე</title>
+<link rel="icon" type="image/jpeg" href="./icons/logo.jpeg">
+<link rel="apple-touch-icon" href="./icons/logo.jpeg">
+<title>მგზავრიმე</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -29,6 +29,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area
 .hrow{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
 .logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--p),var(--p2));display:grid;place-items:center;color:#fff}
+.logo i{background:#fff;overflow:hidden;box-shadow:0 0 0 1px var(--l)}.logo i img{width:100%;height:100%;object-fit:cover;display:block}
 .ib{width:40px;height:40px;border-radius:14px;background:var(--soft);color:var(--p);display:grid;place-items:center;transition:.15s}
 .ib:active,.chip:active,.card:active,.pm:active{transform:scale(.95)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -83,7 +84,8 @@ h3{font-size:15px;margin:22px 4px 10px}
 label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 5px}
 .pm{display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;background:var(--c);margin-bottom:9px;border:2px solid transparent;box-shadow:0 2px 10px rgba(15,23,42,.05);transition:.15s;width:100%;text-align:left}
 .pm.on{border-color:var(--g)}
-.logo2{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.logo2{overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--l);width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.logo2 img{width:100%;height:100%;object-fit:cover;display:block}.logo2.gp img{object-fit:contain;padding:2px}
 .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--l);display:grid;place-items:center}.pm.on .radio{background:var(--g);border-color:var(--g)}.pm.on .radio:after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
 .set{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:var(--c);border-radius:18px;margin-bottom:9px;font-size:14px;font-weight:600;width:100%;box-shadow:0 2px 10px rgba(15,23,42,.05)}
 .tg{width:48px;height:28px;border-radius:20px;background:#CBD5E1;position:relative;transition:.25s}.tg:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.25)}.tg.on{background:var(--g)}.tg.on:after{left:23px}
@@ -148,6 +150,11 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 .dd.open .ddl{max-height:240px;opacity:1;margin-top:8px}
 .ddo{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;font-size:14px;font-weight:600;text-align:left;transition:background .15s}
 .ddo:active{background:var(--soft)}.ddo>span:nth-child(2){flex:1}.ddo svg{width:18px;height:18px;color:var(--g);opacity:0}.ddo.on svg{opacity:1}
+.mp{position:relative;height:150px;border-radius:20px;overflow:hidden;margin-top:16px;background:var(--soft2);box-shadow:0 6px 18px rgba(15,23,42,.14)}
+.mp img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .45s}.mp img.ld{opacity:1}
+.mpb{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:12px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:700;color:var(--t)}
+.mpb:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);animation:mpd 1.4s infinite}
+@keyframes mpd{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}100%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);transform:translate(-50%,-90px);z-index:90;background:#0F172A;color:#fff;padding:12px 18px;border-radius:16px;font-size:13px;font-weight:600;transition:.35s;max-width:88%;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 #qrbox{display:grid;place-items:center;margin:16px auto;padding:14px;background:#fff;border-radius:18px;width:fit-content;border:1px solid var(--l)}
@@ -158,7 +165,7 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 <div class="app" id="app">
 <header>
   <div class="hrow">
-    <div class="logo" id="logo"><i><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg></i>სამგზავრო დამხმარე</div>
+    <div class="logo" id="logo"><i><img src="./icons/logo.jpeg" alt=""></i>მგზავრიმე</div>
     <button class="ib" id="menu" aria-label="მენიუ"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   </div>
   <div class="banner" id="banner"><div><small>უფასო გადაჯდომის დრო</small><b id="clock">01:30:00</b></div><div style="text-align:right"><small>უფასო მგზავრობა: <span id="left">3/3</span></small><div class="dots" id="dots" style="justify-content:flex-end"></div></div></div>
@@ -206,6 +213,7 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 
 <div class="ov" id="sheetOv"><div class="sheet"><div class="grab"></div>
   <div style="display:flex;gap:14px;align-items:center"><div class="badge" id="sB"></div><div class="ci"><b id="sT"></b><span id="sR"></span></div></div>
+  <div class="mp" id="sMap"><img id="sMapImg" alt=""><span class="mpb" id="sMapB"></span></div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0;padding:16px;border-radius:18px;background:var(--soft2)"><span style="color:var(--m);font-size:13px">გადასახდელი თანხა:</span><b id="sF" style="font-size:18px"></b></div>
   <div style="display:flex;gap:10px"><button class="btn o" id="sX" style="flex:1">გაუქმება</button><button class="btn" id="sP" style="flex:2">გადახდა</button></div>
 </div></div>
@@ -222,7 +230,7 @@ label{font-size:12px;color:var(--m);font-weight:600;display:block;margin:12px 0 
 <div class="cerr" id="cerr"><b style="font-size:18px">კამერაზე წვდომა ვერ მოხერხდა</b><p>დაუშვით კამერის გამოყენება ბრაუზერის პარამეტრებში (საჭიროა HTTPS) და სცადეთ თავიდან.</p><button class="btn" id="cretry" style="width:240px">თავიდან ცდა</button><button class="btn o" id="cdemo" style="width:240px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">გაგრძელება კამერის გარეშე (დემო)</button></div></div>
 <div class="ov gate" id="gate"><div class="doors"><i></i><i></i><svg viewBox="0 0 24 24" style="color:#fff"><path d="M5 13l4 4L19 7"/></svg></div><div class="big" style="font-size:28px">კარები გაიღო!</div><p id="gP" style="font-weight:700;font-size:16px;margin-top:6px"></p><p id="gD" style="opacity:.92;font-size:14px;line-height:1.6;max-width:300px;margin-top:8px"></p><button class="btn w" id="gX" style="background:#fff;color:#047857;margin-top:28px;max-width:300px;box-shadow:none">მობრძანდით</button></div>
 <div class="ov sd" id="sd"><aside class="dr">
-<div class="dh"><div class="logo"><i><svg viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg></i>სამგზავრო დამხმარე</div><button class="ib" id="sdX" aria-label="დახურვა"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="dh"><div class="logo"><i><img src="./icons/logo.jpeg" alt=""></i>მგზავრიმე</div><button class="ib" id="sdX" aria-label="დახურვა"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="sec">გარეგნობა</div>
 <button class="set" id="dm"><span><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>ბნელი რეჟიმი</span><span class="tg" id="dmTg"></span></button>
 <div class="sec">ენა</div>
@@ -261,7 +269,7 @@ const INT=[
 {n:'TEL',lab:'თელავი',a:'სამგორის ავტოსადგური (ნავთლუღი)',b:'თელავი',f:15,s:'ნავთლუღის ავტოსადგური, სამგორი'}
 ].map(o=>({t:'i',...o}));
 const ALL=[...BUS,...MIN,...INT];
-const PM={bog:{n:'საქართველოს ბანკი',s:'•••• 4829',c:'linear-gradient(135deg,#F97316,#EA580C)',l:'BoG'},tbc:{n:'თიბისი ბანკი',s:'•••• 9104',c:'linear-gradient(135deg,#00A3E0,#0F62FE)',l:'TBC'},gp:{n:'Google Pay',s:'დაკავშირებულია',c:'linear-gradient(135deg,#4285F4,#34A853)',l:'G Pay'}};
+const PM={bog:{n:'საქართველოს ბანკი',s:'•••• 4829',i:'BOG.png'},tbc:{n:'თიბისი ბანკი',s:'•••• 9104',i:'TBC.png'},gp:{n:'Google Pay',s:'დაკავშირებულია',i:'google.png'}};
 const AVG=['linear-gradient(135deg,#0F62FE,#10B981)','linear-gradient(135deg,#F97316,#FACC15)','linear-gradient(135deg,#8B5CF6,#EC4899)','linear-gradient(135deg,#0EA5E9,#6366F1)'];
 const DEF={bal:3.79,pass:null,trips:[],name:'გიორგი ბერიძე',email:'giorgi.beridze@example.ge',av:{p:0},pm:'tbc',auto:false};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('sd_state')||'{}'))}catch(e){S={...DEF}}
@@ -293,7 +301,7 @@ function render(){
   $('#pills').innerHTML=[['all','ყველა'],['b','ავტობუსი'],['m','მიკროავტობუსი'],['t','მატარებელი'],['i','საქალაქთაშორისო']].map(([k,l])=>`<button class="pill ${flt==k?'on':''}" data-k="${k}">${l}</button>`).join('');
   $$('.pill').forEach(p=>p.onclick=()=>{flt=p.dataset.k;render()});
   list();
-  $('#pms').innerHTML=Object.entries(PM).map(([k,m])=>`<button class="pm ${S.pm==k?'on':''}" data-k="${k}"><div class="logo2" style="background:${m.c}">${m.l}</div><div class="ci"><b>${m.n}</b><span>${m.s}</span></div><span class="radio"></span></button>`).join('');
+  $('#pms').innerHTML=Object.entries(PM).map(([k,m])=>`<button class="pm ${S.pm==k?'on':''}" data-k="${k}"><div class="logo2 ${k}"><img src="./icons/${m.i}" alt=""></div><div class="ci"><b>${m.n}</b><span>${m.s}</span></div><span class="radio"></span></button>`).join('');
   $$('.pm').forEach(b=>b.onclick=()=>{S.pm=b.dataset.k;save();render();toast('ძირითადი მეთოდი: '+PM[S.pm].n)});
   $('#autoTg').classList.toggle('on',S.auto);
   avatar();
@@ -308,12 +316,20 @@ function list(){
 }
 $('#q').oninput=list;
 
+const MAPS=['map1.jpeg','map2.jpeg','map3.jpeg'],badMap=new Set();
+const hs=v=>{let h=2166136261;for(const c of String(v))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+function setMap(x){
+  const box=$('#sMap'),img=$('#sMapImg'),src='./icons/'+MAPS[Math.floor(rnd(hs(x.n),7)*MAPS.length)];
+  $('#sMapB').textContent='მარშრუტის რუკა · '+(x.lab||'№'+x.n);
+  box.style.display=badMap.has(src)?'none':'';
+  if(img.getAttribute('src')!==src){img.classList.remove('ld');img.onload=()=>img.classList.add('ld');img.onerror=()=>{badMap.add(src);box.style.display='none'};img.src=src}
+}
 function openSheet(n){
   cur=ALL.find(x=>x.n==n);if(!cur)return;
   $('#sB').textContent=cur.lab||'№'+cur.n;$('#sB').className='badge '+(cur.t=='m'||cur.t=='i'?cur.t:'');
   $('#sT').textContent=TN[cur.t];$('#sR').textContent=rt(cur)+(cur.t=='i'?' · გასვლა: '+cur.s:'');
   const f=active()&&cur.t!='i';$('#sF').textContent=cur.t=='i'?fmt(cur.f):f?'0.00 ₾ (უფასო გადაჯდომა)':'1.00 ₾';$('#sF').style.color=f?'var(--gt)':'';
-  ov('#sheetOv',1);
+  setMap(cur);ov('#sheetOv',1);
 }
 $('#sX').onclick=()=>ov('#sheetOv',0);
 $('#sheetOv').onclick=e=>{if(e.target.id=='sheetOv')ov('#sheetOv',0)};
@@ -422,7 +438,7 @@ $('#gX').onclick=()=>ov('#gate',0);
 /*TR*/
 let LANG=(()=>{try{return localStorage.getItem('sd_lang')||'ka'}catch(e){return'ka'}})();
 const TT=[
-['სამგზავრო დამხმარე','Travel Assistant','Помощник пассажира'],
+['მგზავრიმე','Mgzavrime','Мгзавриме'],
 ['მეტროს QR კოდის სკანირება','Metro QR scan','Сканирование QR метро'],
 ['უფასო გადაჯდომის დრო','Free transfer time','Время бесплатной пересадки'],
 ['უფასო მგზავრობა:','Free rides:','Бесплатных поездок:'],
@@ -510,6 +526,7 @@ const TT=[
 ['მეტროს შესასვლელი','Metro entrance','Вход в метро'],
 ['QR სკანირება','QR scan','Скан QR'],
 ['მეტრო','Metro','Метро'],
+['მარშრუტის რუკა','Route map','Карта маршрута'],
 ['QR ვერ ჩაიტვირთა (საჭიროა ინტერნეტი)','QR failed to load (internet required)','QR не загрузился (нужен интернет)'],
 ['დიღმის მასივი','Dighomi Massif','Дигомский массив'],['ვაგზლის მოედანი','Station Square','Вокзальная площадь'],['სადგურის მოედანი','Station Square','Вокзальная площадь'],
 ['თავისუფლების მოედანი','Freedom Square','площадь Свободы'],['რუსთაველის მეტრო','Rustaveli Metro','метро Руставели'],['აეროპორტი','Airport','Аэропорт'],
@@ -558,14 +575,14 @@ new MutationObserver(ms=>{if(LANG=='ka')return;for(const m of ms){if(m.type=='ch
 const LGS=[['ka','KA','ქართული'],['en','EN','English'],['ru','RU','Русский']];
 $('#ddl').innerHTML=LGS.map(([k,c,n])=>`<button class="ddo" data-l="${k}"><span class="lc" data-nt>${c}</span><span data-nt>${n}</span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>`).join('');
 function syncLang(){const c=LGS.find(x=>x[0]==LANG);$('#ddc').textContent=c[1];$('#ddn').textContent=c[2];$$('.ddo').forEach(b=>b.classList.toggle('on',b.dataset.l==LANG))}
-function setLang(l){LANG=l;LS('sd_lang',l);document.documentElement.lang=l;document.title=tr('სამგზავრო დამხმარე');walk(document.body);syncLang()}
+function setLang(l){LANG=l;LS('sd_lang',l);document.documentElement.lang=l;document.title=tr('მგზავრიმე');walk(document.body);syncLang()}
 function setTheme(t){document.documentElement.dataset.theme=t;LS('sd_theme',t);$('#dmTg').classList.toggle('on',t=='dark');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='dark'?'#0B1220':'#0F62FE'}
 $('#dm').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
 $('#menu').onclick=()=>ov('#sd',1);$('#sdX').onclick=()=>ov('#sd',0);$('#sd').onclick=e=>{if(e.target.id=='sd')ov('#sd',0)};
 $('#ddb').onclick=()=>$('#dd').classList.toggle('open');
 $$('.ddo').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);$('#dd').classList.remove('open')});
 /*/I18N*/
-render();tick();setLang(LANG);setTheme(document.documentElement.dataset.theme||'light');
+render();tick();setLang(LANG);MAPS.forEach(m=>{(new Image()).src='./icons/'+m});setTheme(document.documentElement.dataset.theme||'light');
 const P=new URLSearchParams(location.search),dl=P.get('bus')||P.get('route');
 if(dl&&ALL.some(x=>x.n==dl)){tab(1);setTimeout(()=>openSheet(dl),400)}
 </script>
